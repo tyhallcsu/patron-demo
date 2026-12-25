@@ -25,7 +25,7 @@
 <noscript><style>
   /* Without JavaScript, show every page one after another as one long page. */
   .view[hidden] { display: block !important; }
-  .view[data-view="not-found"], .menu-btn, .theme-btn, .no-js-hide { display: none !important; }
+  .view[data-view="not-found"], .menu-btn, .theme-btn, .no-js-hide, .proto-form { display: none !important; }
   @media (max-width: 1150px) { .nav { display: none !important; } }
 </style></noscript>
 <style>
@@ -136,8 +136,6 @@ li { margin-bottom: .35em; }
 .nav a:hover { background: var(--panel); }
 .nav a[aria-current="page"] { color: var(--accent-text); box-shadow: inset 0 -3px 0 var(--blue); border-radius: 8px 8px 0 0; }
 .nav .nav-phone { display: none; }
-.logo { order: -2; }
-.nav { order: -1; }
 .header-call .call-word { display: none; }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -242,7 +240,7 @@ li { margin-bottom: .35em; }
 .card .more svg { width: 18px; height: 18px; }
 .card .more:hover span { text-decoration: underline; }
 .card-accent { border-top: 5px solid var(--blue); }
-.grid-2 > .card h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.grid-2 > .card h2, .grid-2 > .form-card h2 { font-size: clamp(22px, 2.4vw, 28px); }
 .who { font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
 .who strong { color: var(--text); }
 .section-head { max-width: 62ch; margin-bottom: 32px; }
@@ -348,6 +346,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .prose { max-width: 70ch; }
 .link-list a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 600; }
 .prose h2 { font-size: 26px; margin-top: 1.4em; }
+.prose > h2:first-child { margin-top: 0; }
 
 .role-card .ic-badge { margin-bottom: 12px; }
 .role-meta { font-size: 15px; font-weight: 600; color: var(--accent-text); margin-bottom: 8px; }
@@ -390,7 +389,7 @@ h1:focus { outline: none; }
 .office-status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
 .office-status[data-open="true"]::before { background: light-dark(#1d7a3e, #6fd391); }
 .hours-line { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
-.hours-line .office-status { margin-right: 4px; }
+.hours-line.status-line { margin-top: 4px; }
 
 /* Theme button inside the phone menu */
 .nav .nav-theme { display: none; }
@@ -400,6 +399,31 @@ h1:focus { outline: none; }
 .card.compact .ic-badge { margin: 0; width: 44px; height: 44px; }
 .card.compact h3 { margin: 0; font-size: 19px; }
 .tbc-list { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+
+/* Book: checklist in two columns on wider screens */
+@media (min-width: 768px) {
+  .facts-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .facts-grid li:nth-last-child(-n+2) { border-bottom: 0; }
+}
+/* Small, quiet secondary action */
+.btn-quiet {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+  background: none; border: 0; color: var(--link); font: inherit; font-size: 15px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.btn-quiet:hover { text-decoration-thickness: 2px; }
+
+/* Service areas: one card, base on the left, open questions on the right */
+.area-card { display: grid; gap: 24px; }
+.area-card h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.area-card h3 { font-size: 18px; margin-bottom: 8px; }
+.area-card ul { list-style: none; padding: 0; margin: 0; }
+.area-card li { padding: 10px 0; border-bottom: 1px solid var(--line); margin: 0; }
+.area-card li:last-child { border-bottom: 0; }
+@media (min-width: 768px) {
+  .area-card { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .area-card .area-tbc { border-left: 1px solid var(--line); padding-left: 40px; }
+}
 
 /* Demo-form notice */
 .demo-note {
@@ -459,7 +483,7 @@ h1:focus { outline: none; }
   .call-bar .btn { font-size: 15px; padding-inline: 6px; }
 }
 #main, .view h1, .view [data-anchor] { scroll-margin-top: calc(var(--bh) + 88px); }
-.view [data-anchor]:focus { outline: none; }
+.view [data-anchor]:focus { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
 
 /* Print: only the active page, black on white, with the phone number and hours. */
 .print-only { display: none; }
@@ -505,20 +529,9 @@ h1:focus { outline: none; }
       <span class="logo-text"><strong>Patron</strong> <span>Transportation</span><span class="visually-hidden">, home</span></span>
     </a>
 
-    <a class="btn btn-primary btn-sm header-call" href="tel:+13203455736" aria-label="Call 320-345-5736">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2C10.6 21 3 13.4 3 5.5a2 2 0 0 1 2-2z"/></svg>
-      <span class="call-word">Call</span>
-      <span class="call-num">320-345-5736</span>
-    </a>
-
-    <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Change color theme">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
-      <span class="label" data-theme-label="auto">Auto</span>
-      <span class="label" data-theme-label="light" hidden>Light</span>
-      <span class="label" data-theme-label="dark" hidden>Dark</span>
-    </button>
-
-    <!-- The menu toggle comes before the menu so Tab moves straight into the opened links. -->
+    <!-- DOM order: logo, menu toggle, menu, Call, theme. On desktop the toggle is hidden, so Tab follows
+         the visual order; on smaller screens the toggle is drawn
+         and tabbed right before the menu it opens, then Call, then theme. -->
     <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span>Menu</span>
@@ -545,17 +558,30 @@ h1:focus { outline: none; }
         </li>
       </ul>
     </nav>
+
+    <a class="btn btn-primary btn-sm header-call" href="tel:+13203455736" aria-label="Call 320-345-5736">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2C10.6 21 3 13.4 3 5.5a2 2 0 0 1 2-2z"/></svg>
+      <span class="call-word">Call</span>
+      <span class="call-num">320-345-5736</span>
+    </a>
+
+    <button type="button" class="icon-btn theme-btn" id="theme-btn" aria-label="Change color theme">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+      <span class="label" data-theme-label="auto">Auto</span>
+      <span class="label" data-theme-label="light" hidden>Light</span>
+      <span class="label" data-theme-label="dark" hidden>Dark</span>
+    </button>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
 
-<p class="print-only print-contact"><strong>Patron Transportation</strong> (design prototype, not the live site) · Call 320-345-5736 · Office hours: <span data-slot="hours"></span>. <span data-slot="holiday"></span> · info@patroncompanies.com</p>
+<p class="print-only print-contact"><strong>Patron Transportation</strong> (design prototype, not the live site) · Call 320-345-5736 · Office hours (Central Time): <span data-slot="hours"></span>. <span data-slot="holiday"></span> · info@patroncompanies.com</p>
 
 <noscript>
   <div class="wrap" style="padding-block:20px">
     <div class="notice" style="margin:0">
-      <p><strong>Call the office: <a href="tel:+13203455736">320-345-5736</a>.</strong> Office hours: Mon–Fri 5&nbsp;AM–7&nbsp;PM, Sat 5&nbsp;AM–5&nbsp;PM, closed Sunday. Holiday hours may differ. Email: <a href="mailto:info@patroncompanies.com">info@patroncompanies.com</a> (please don't include medical details). All pages of this site are shown below, one after another.</p>
+      <p><strong>Call the office: <a href="tel:+13203455736">320-345-5736</a>.</strong> Office hours (Central Time): Mon–Fri&nbsp;5&nbsp;AM–7&nbsp;PM, Sat&nbsp;5&nbsp;AM–5&nbsp;PM, closed&nbsp;Sunday. Holiday hours may differ. Email: <a href="mailto:info@patroncompanies.com">info@patroncompanies.com</a> (please don't include medical details). All pages of this site are shown below, one after another.</p>
     </div>
   </div>
 </noscript>
@@ -576,7 +602,8 @@ h1:focus { outline: none; }
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
-        <p class="hours-line"><span data-slot="status"></span> Office hours: <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
+        <p class="hours-line">Office hours (Central Time): <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
+        <p class="hours-line status-line"><span data-slot="status"></span></p>
         <p class="mission">Our mission: provide safe and reliable transportation to Minnesotans who need it the most.</p>
         <ul class="chips" aria-label="Ride types">
           <li>Wheelchair</li>
@@ -836,8 +863,8 @@ h1:focus { outline: none; }
       <div class="callout">
         <div>
           <h2 id="home-contact">Questions about a ride?</h2>
-          <p class="muted">Call the office in St. Cloud. Office hours: <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
-          <p class="hours-line" style="margin-top:6px"><span data-slot="status"></span></p>
+          <p class="muted">Call the office in St. Cloud. Office hours (Central Time): <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
+          <p class="hours-line status-line" style="margin-top:6px"><span data-slot="status"></span></p>
         </div>
         <div class="btn-row" style="margin-top:0">
           <a class="btn btn-primary" href="tel:+13203455736">Call 320-345-5736</a>
@@ -981,17 +1008,21 @@ h1:focus { outline: none; }
   </section>
 
   <section class="section" aria-label="Coverage details">
-    <div class="wrap grid-2">
-      <div class="card">
-        <span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-        <h2>Home base: St. Cloud, MN</h2>
-        <p>Our office is in St. Cloud. Rides outside the city <span class="tbc">to confirm</span></p>
-      </div>
-      <div class="card">
-        <span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></svg></span>
-        <h2>Cities and counties we serve</h2>
-        <p>St. Cloud and communities across central Minnesota. <span class="tbc">to confirm</span></p>
-        <p class="muted">A full list of cities and counties will go here once Patron confirms it. <span class="tbc">to confirm</span></p>
+    <div class="wrap">
+      <div class="card area-card">
+        <div>
+          <span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+          <h2>Home base: St. Cloud, MN</h2>
+          <p>Our office is in St. Cloud. To check a ride outside the city, call the office with your pickup and drop-off.</p>
+        </div>
+        <div class="area-tbc">
+          <h3>Still to confirm with Patron</h3>
+          <ul>
+            <li>Rides outside St. Cloud <span class="tbc">to confirm</span></li>
+            <li>Communities across central Minnesota <span class="tbc">to confirm</span></li>
+            <li>Full list of cities and counties served <span class="tbc">to confirm</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -1021,7 +1052,8 @@ h1:focus { outline: none; }
           <span>Call about a ride</span> <span class="num">320-345-5736</span>
         </a>
       </div>
-      <p class="hours-line"><span data-slot="status"></span> Office hours: <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
+      <p class="hours-line">Office hours (Central Time): <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
+      <p class="hours-line status-line"><span data-slot="status"></span></p>
       <div class="notice" role="note" style="margin-bottom:0">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
         <p><strong>A message on this website does not book a ride.</strong> Please call the office to schedule or check on a ride.</p>
@@ -1032,7 +1064,7 @@ h1:focus { outline: none; }
   <section class="section tight" aria-labelledby="book-ready">
     <div class="wrap">
       <h2 id="book-ready" data-anchor tabindex="-1">Have ready when you call</h2>
-      <ul class="facts">
+      <ul class="facts facts-grid">
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span><strong>Pickup and drop-off addresses</strong>Where you're being picked up and where you're going.</span></li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><strong>Date and appointment time</strong>So the office can plan the pickup time.</span></li>
         <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="1.8"/><path d="M11 7.5v6h5.5l2.5 5.5M11 10.5h5"/><path d="M8 11.2a5.6 5.6 0 1 0 7.4 7"/></svg><span><strong>How you travel</strong>Wheelchair, stretcher or walking, so the right vehicle is sent.</span></li>
@@ -1073,7 +1105,7 @@ h1:focus { outline: none; }
               <label class="opt"><input type="radio" name="plan" value="unsure"> Not sure</label>
             </div>
           </fieldset>
-          <button type="reset" class="btn btn-outline btn-sm no-print">Clear answers</button>
+          <button type="reset" class="btn-quiet no-print">Clear answers</button>
         </form>
 
         <div class="say-card" id="say-card" role="region" aria-labelledby="say-h">
@@ -1105,7 +1137,7 @@ h1:focus { outline: none; }
           <span class="ic-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.6-2.3 1.4a11 11 0 0 0 6.5 6.5l1.4-2.3 4.6 1.8V19a2 2 0 0 1-2 2C10.6 21 3 13.4 3 5.5a2 2 0 0 1 2-2z"/></svg></span>
           <h3>Directly with Patron</h3>
           <p>Other rides are booked with our office by phone.</p>
-          <p class="muted">Office hours: <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
+          <p class="muted">Office hours (Central Time): <span data-slot="hours"></span>. <span data-slot="holiday"></span></p>
           <p class="muted" data-slot="after-hours"></p>
         </div>
       </div>
@@ -1162,31 +1194,32 @@ h1:focus { outline: none; }
     <div class="wrap grid-2">
       <div>
         <h2 id="pt-form">Start a partnership conversation</h2>
-        <p>Questions about working with Patron for your organization? Send a general note or call <a href="tel:+13203455736">320-345-5736</a>.</p>
+        <p>Questions about working with Patron for your organization? Call <a href="tel:+13203455736">320-345-5736</a>. The form here is a demo and doesn't send.</p>
         <p class="muted">This form is for general questions only. It can't be used to book rides or send patient details.</p>
       </div>
       <div class="form-card">
-        <form class="proto-form" novalidate aria-describedby="pf-demo">
+        <noscript><p class="demo-note">The demo form needs JavaScript. Call <a href="tel:+13203455736">320-345-5736</a> or email <a href="mailto:info@patroncompanies.com">info@patroncompanies.com</a>.</p></noscript>
+        <form class="proto-form" action="#partners" novalidate aria-describedby="pf-demo">
           <p class="demo-note" id="pf-demo">Demo form: nothing you type here is sent or saved. To reach the office, call 320-345-5736.</p>
           <div class="field">
             <label for="pf-name">Your name <span class="req">(required)</span></label>
-            <input id="pf-name" name="name" type="text" autocomplete="name" required>
+            <input id="pf-name" disabled type="text" autocomplete="name" required>
           </div>
           <div class="field">
             <label for="pf-org">Organization</label>
-            <input id="pf-org" name="organization" type="text" autocomplete="organization">
+            <input id="pf-org" disabled type="text" autocomplete="organization">
           </div>
           <div class="field">
             <label for="pf-contact">Phone or email <span class="req">(required)</span></label>
             <span class="hint" id="pf-contact-hint">A phone number with area code, or an email address.</span>
-            <input id="pf-contact" name="contact" type="text" autocomplete="on" aria-describedby="pf-contact-hint" data-check="phone-or-email" required>
+            <input id="pf-contact" disabled type="text" autocomplete="on" aria-describedby="pf-contact-hint" data-check="phone-or-email" required>
           </div>
           <div class="field">
             <label for="pf-q">General question <span class="req">(required)</span></label>
             <span class="hint" id="pf-q-hint">Please don't include medical details or patient information.</span>
-            <textarea id="pf-q" name="question" aria-describedby="pf-q-hint" required></textarea>
+            <textarea id="pf-q" disabled aria-describedby="pf-q-hint" required></textarea>
           </div>
-          <div><button type="submit" class="btn btn-primary">Try the form (demo)</button></div>
+          <div><button type="submit" class="btn btn-primary" disabled>Try the form (demo)</button></div>
           <p class="form-msg" role="status" tabindex="-1" hidden>Demo only: nothing was sent. What you typed is still in the form. To reach the office, call 320-345-5736.</p>
         </form>
       </div>
@@ -1283,7 +1316,7 @@ h1:focus { outline: none; }
     </div>
   </section>
 
-  <section class="section" aria-labelledby="ab-who">
+  <section class="section tight" aria-labelledby="ab-who">
     <div class="wrap"><div class="prose">
       <h2 id="ab-who">Who we are</h2>
       <p>We are a dedicated and compassionate group of experienced professionals that care deeply about the safety and well-being of our customers.</p>
@@ -1359,7 +1392,7 @@ h1:focus { outline: none; }
           </li>
           <li>
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-            <span><strong>Office hours</strong><span data-slot="hours"></span>. <span data-slot="holiday"></span><br><span data-slot="status"></span><br><span class="muted small" data-slot="after-hours"></span></span>
+            <span><strong>Office hours (Central Time)</strong><span data-slot="hours"></span>. <span data-slot="holiday"></span><br><span data-slot="status"></span><br><span class="muted small" data-slot="after-hours"></span></span>
           </li>
           <li>
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
@@ -1373,24 +1406,25 @@ h1:focus { outline: none; }
       </div>
 
       <div class="form-card">
-        <h2>Send a general question</h2>
-        <form class="proto-form" novalidate aria-describedby="cf-demo">
+        <h2>General question form (demo)</h2>
+        <noscript><p class="demo-note">The demo form needs JavaScript. Call <a href="tel:+13203455736">320-345-5736</a> or email <a href="mailto:info@patroncompanies.com">info@patroncompanies.com</a>.</p></noscript>
+        <form class="proto-form" action="#contact" novalidate aria-describedby="cf-demo">
           <p class="demo-note" id="cf-demo">Demo form: nothing you type here is sent or saved. To reach the office, call 320-345-5736.</p>
           <div class="field">
             <label for="cf-name">Name <span class="req">(required)</span></label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" required>
+            <input id="cf-name" disabled type="text" autocomplete="name" required>
           </div>
           <div class="field">
             <label for="cf-contact">Phone or email <span class="req">(required)</span></label>
             <span class="hint" id="cf-contact-hint">A phone number with area code, or an email address.</span>
-            <input id="cf-contact" name="contact" type="text" autocomplete="on" aria-describedby="cf-contact-hint" data-check="phone-or-email" required>
+            <input id="cf-contact" disabled type="text" autocomplete="on" aria-describedby="cf-contact-hint" data-check="phone-or-email" required>
           </div>
           <div class="field">
             <label for="cf-q">Your question <span class="req">(required)</span></label>
             <span class="hint" id="cf-q-hint">Please don't include medical details.</span>
-            <textarea id="cf-q" name="question" aria-describedby="cf-q-hint" required></textarea>
+            <textarea id="cf-q" disabled aria-describedby="cf-q-hint" required></textarea>
           </div>
-          <div><button type="submit" class="btn btn-primary">Try the form (demo)</button></div>
+          <div><button type="submit" class="btn btn-primary" disabled>Try the form (demo)</button></div>
           <p class="form-msg" role="status" tabindex="-1" hidden>Demo only: nothing was sent. What you typed is still in the form. To reach the office, call 320-345-5736.</p>
         </form>
       </div>
@@ -1582,9 +1616,9 @@ function formatHours(hours) {
   return groups.map(function (g) {
     const h = hours[g.from];
     if (!h) return "closed " + (g.from === g.to ? DAY_NAMES[g.from] : DAY_NAMES[g.from] + "–" + DAY_NAMES[g.to]);
-    const days = g.from === g.to ? DAY_SHORT[g.from] : DAY_SHORT[g.from] + "–" + DAY_SHORT[g.to];
+    const days = g.from === g.to ? DAY_SHORT[g.from] : DAY_SHORT[g.from] + "\u2060\u2013\u2060" + DAY_SHORT[g.to];
     return days + " " + formatTime(h.open) + "\u2060\u2013\u2060" + formatTime(h.close);  // word joiners keep each range on one line
-  }).join(", ");
+  }).map(function (g) { return g.replace(/ /g, "\u00a0"); }).join(", ");  // no-break spaces keep each day range together
 }
 /* office-hours:end */
 
@@ -1791,6 +1825,8 @@ function formatHours(hours) {
   forms.forEach(function (form) {
     const msg = form.querySelector(".form-msg");
     const fields = Array.from(form.querySelectorAll("input[required], textarea[required]"));
+    // Fields start disabled and unnamed, so without this script nothing typed can be submitted.
+    form.querySelectorAll("[disabled]").forEach(function (el) { el.disabled = false; });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       let firstBad = null;
@@ -1822,7 +1858,7 @@ function formatHours(hours) {
     const el = prepForm.querySelector('input[name="' + name + '"]:checked');
     return el ? el.value : "";
   }
-  function renderPrep(announce) {
+  function renderPrep(changed) {
     const travel = answer("travel"), purpose = answer("purpose"), plan = answer("plan");
     const kind = { wheelchair: "a wheelchair ride", stretcher: "a stretcher ride", walk: "a seated ride (I can walk)" }[travel] || "a ride";
     const what = { medical: " to a medical appointment", everyday: " for an everyday trip" }[purpose] || "";
@@ -1836,11 +1872,14 @@ function formatHours(hours) {
     } else if (purpose === "everyday") {
       tips.push("Everyday trips are listed as waivered rides. Ask the office whether your trip can be a waivered ride.");
     }
-    if (plan === "yes") tips.push("Say you have a health plan that may cover rides, and keep the plan card nearby. Ask whether to book through the plan or with Patron.");
-    else if (plan === "no") tips.push("Say you don't have a plan that covers rides, and ask how booking and cost work.");
-    else if (plan === "unsure") tips.push("Say you're not sure whether a plan covers rides. Ask the office which way to book.");
+    const planTips = {
+      yes: "Say you have a health plan that may cover rides, and keep the plan card nearby. Ask whether to book through the plan or with Patron.",
+      no: "Say you don't have a plan that covers rides, and ask how booking and cost work.",
+      unsure: "Say you're not sure whether a plan covers rides. Ask the office which way to book."
+    };
+    if (plan) tips.push(planTips[plan]);
     else tips.push("If you have a health plan, say so. It helps the office tell you which way to book.");
-    tips.push("Have the pickup and drop-off addresses, the date and the appointment time ready.");
+    tips.push("Have the pickup and drop-off addresses, the date and the " + (purpose === "everyday" ? "trip" : "appointment") + " time ready.");
     const line = "“Hi, I’d like to ask about " + kind + what + ".”";
     sayMain.textContent = line;
     sayList.replaceChildren.apply(sayList, tips.map(function (t) {
@@ -1848,9 +1887,9 @@ function formatHours(hours) {
       li.textContent = t;
       return li;
     }));
-    if (announce) sayStatus.textContent = "Note updated. " + line + (note ? " " + note : "");
+    if (changed) sayStatus.textContent = "Note updated. " + line + (note ? " " + note : "") + (changed === "plan" && plan ? " " + planTips[plan] : "");
   }
-  prepForm.addEventListener("change", function () { renderPrep(true); });
+  prepForm.addEventListener("change", function (e) { renderPrep(e.target.name || true); });
   prepForm.addEventListener("reset", function () { setTimeout(function () { renderPrep(true); }, 0); });
   prepForm.addEventListener("submit", function (e) { e.preventDefault(); });
   renderPrep(false);
